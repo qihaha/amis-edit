@@ -1,0 +1,251 @@
+:root {
+  --editor-default-color: #151b26;
+  --editor-active-color: #2468f2;
+  --editor-hover-color: #5086f5;
+  --editor-border-color: #e8e9eb;
+  --editor-bg: #f5f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--editor-default-color);
+  background: var(--editor-bg);
+  overflow: hidden;
+}
+
+.Editor-Demo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  min-height: 520px;
+}
+
+/* ------------------------------- 顶部工具栏 ------------------------------- */
+.Editor-header {
+  flex: 0 0 56px;
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--editor-border-color);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.Editor-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0;
+  min-width: 0;
+  user-select: none;
+}
+
+.Editor-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 18px;
+  background: linear-gradient(135deg, #2468f2, #6a9bff);
+  box-shadow: 0 4px 10px rgba(36, 104, 242, 0.28);
+}
+
+.Editor-title-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.Editor-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.Editor-tag {
+  font-size: 11px;
+  color: #8b8f97;
+  white-space: nowrap;
+}
+
+.Editor-view-mode-group-container {
+  flex: 0 0 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Editor-view-mode-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f2f2f4;
+}
+
+.Editor-view-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--editor-default-color);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+}
+
+.Editor-view-mode-btn i {
+  font-size: 15px;
+}
+
+.Editor-view-mode-btn:first-child {
+  margin-right: 4px;
+}
+
+.Editor-view-mode-btn:hover {
+  color: var(--editor-active-color);
+}
+
+.Editor-view-mode-btn.is-active {
+  background: var(--editor-active-color);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(36, 104, 242, 0.35);
+}
+
+.Editor-view-mode-btn.is-active:hover {
+  background: var(--editor-hover-color);
+  color: #fff;
+}
+
+.Editor-header-actions {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.Editor-saved-tip {
+  margin-right: 4px;
+  font-size: 12px;
+  color: #9aa0a8;
+}
+
+.header-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--editor-active-color);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease-out;
+}
+
+.header-action-btn i {
+  font-size: 13px;
+}
+
+.header-action-btn.primary:hover {
+  background: var(--editor-hover-color);
+  border-color: var(--editor-hover-color);
+}
+
+.header-action-btn.ghost {
+  color: #4b4f57;
+  background: #fff;
+  border-color: #dadbdd;
+}
+
+.header-action-btn.ghost:hover {
+  color: var(--editor-active-color);
+  border-color: var(--editor-active-color);
+}
+
+.header-action-btn.preview-btn {
+  color: #4b4f57;
+  background: #fff;
+  border-color: #dadbdd;
+}
+
+.header-action-btn.preview-btn:hover,
+.header-action-btn.preview-btn.is-active {
+  color: #fff;
+  background: var(--editor-active-color);
+  border-color: var(--editor-active-color);
+}
+
+/* ------------------------------- 编辑器主体 ------------------------------- */
+.Editor-inner {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.Editor-inner .is-fixed {
+  height: 100%;
+}
+
+/* 小屏适配：隐藏副标题、压缩按钮文案 */
+@media (max-width: 900px) {
+  .Editor-tag,
+  .Editor-saved-tip {
+    display: none;
+  }
+
+  .header-action-btn {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .Editor-view-mode-group-container {
+    display: none;
+  }
+
+  .header-action-btn span {
+    display: none;
+  }
+}

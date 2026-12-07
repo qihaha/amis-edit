@@ -1,0 +1,35 @@
+{
+  "name": "visual-editor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "纯前端可视化页面搭建器（拖拽组件、可视化配置、单文件离线可用）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "node server.mjs"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^5.15.4",
+    "amis": "6.11.0",
+    "amis-core": "6.11.0",
+    "amis-editor": "6.11.0",
+    "amis-editor-core": "6.11.0",
+    "amis-formula": "6.11.0",
+    "amis-theme-editor-helper": "^2.0.27",
+    "amis-ui": "6.11.0",
+    "i18n-runtime": "1.0.12",
+    "mobx": "4.15.7",
+    "mobx-react": "6.3.1",
+    "mobx-state-tree": "3.17.3",
+    "react": "16.14.0",
+    "react-dom": "16.14.0"
+  },
+  "devDependencies": {
+    "@types/react": "16.9.56",
+    "@types/react-dom": "16.9.14",
+    "typescript": "^5.4.5",
+    "vite": "^5.4.8"
+  }
+}
