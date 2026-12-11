@@ -316,15 +316,7 @@ export default function App() {
   return (
     <div className="Editor-Demo">
       <header className="Editor-header">
-        <div className="Editor-title">
-          <span className="Editor-logo">
-            <i className="fa fa-magic" />
-          </span>
-          <div className="Editor-title-text">
-            <span className="Editor-name">可视化编辑器</span>
-            <span className="Editor-tag">纯前端 · 拖拽搭建 · 自动保存</span>
-          </div>
-        </div>
+        <div className="Editor-header-spacer" />
 
         <div className="Editor-view-mode-group-container">
           <div className="Editor-view-mode-group">

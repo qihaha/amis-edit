@@ -49,48 +49,9 @@ body {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
-.Editor-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.Editor-header-spacer {
   flex: 1 1 0;
   min-width: 0;
-  user-select: none;
-}
-
-.Editor-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  color: #fff;
-  font-size: 18px;
-  background: linear-gradient(135deg, #2468f2, #6a9bff);
-  box-shadow: 0 4px 10px rgba(36, 104, 242, 0.28);
-}
-
-.Editor-title-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-  min-width: 0;
-}
-
-.Editor-name {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.Editor-tag {
-  font-size: 11px;
-  color: #8b8f97;
-  white-space: nowrap;
 }
 
 .Editor-view-mode-group-container {
@@ -230,7 +191,6 @@ body {
 
 /* 小屏适配：隐藏副标题、压缩按钮文案 */
 @media (max-width: 900px) {
-  .Editor-tag,
   .Editor-saved-tip {
     display: none;
   }
